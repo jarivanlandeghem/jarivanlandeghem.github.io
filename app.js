@@ -163,6 +163,22 @@ const GIP_DOCS = [
     x: "De algemene voorwaarden van de HomeGym-webshop." },
 ];
 
+/* producten en diensten uit de webshop (jarivanlandeghem.wixsite.com/mijnsite, prijzen zoals online) */
+const GIP_SHOP = [
+  { n: "Leg Press V6809", p: "€ 4.175,00", img: "assets/gip/shop/leg-press.jpg" },
+  { n: "Shoulder Press V6804", p: "€ 4.175,00", img: "assets/gip/shop/shoulder-press.jpg" },
+  { n: "Cable Cross", p: "€ 4.780,00", img: "assets/gip/shop/cable-cross.jpg" },
+  { n: "Smith Machine", p: "€ 3.465,50", img: "assets/gip/shop/smith-machine.jpg" },
+  { n: "Adjustable Bench", p: "€ 1.095,00", img: "assets/gip/shop/bench.jpg" },
+  { n: "Dumbbell Rack", p: "€ 1.390,00", img: "assets/gip/shop/dumbbell-rack.jpg" },
+  { n: "Bumper Plates", p: "€ 50,00", img: "assets/gip/shop/bumper-plate.jpg" },
+];
+const GIP_DIENSTEN = [
+  { n: "Testen", x: "Kom een toestel uitproberen in de winkel voor je koopt.", img: "assets/gip/shop/dienst-testen.jpg" },
+  { n: "Levering en installatie", x: "We brengen je toestel aan huis en zetten het voor je klaar.", img: "assets/gip/shop/dienst-levering.jpg" },
+  { n: "Inruil", x: "We kopen je oude toestel over, zo krijgt het een tweede leven.", img: "assets/gip/shop/dienst-inruil.jpg" },
+];
+
 const TALEN = [ { n: "Nederlands", l: "moedertaal", v: 97 }, { n: "Engels", l: "goed", v: 80 }, { n: "Frans", l: "basis", v: 35 } ];
 const TOOLS = [ ["Microsoft Office", "Excel · Word"], ["Odoo", "ERP"], ["Bob50", "boekhouding"], ["sbb SLIM", "boekhouding"], ["Canva Pro", "design"], ["SwiftUI", "apps"], ["Xcode", "apps"], ["Supabase", "database"] ];
 
@@ -224,7 +240,7 @@ const norm = t => t.replace(/\s+/g, " ").trim();
 const INLINE = new Set(["B", "EM", "I", "KBD", "BR", "STRONG"]);
 const STATIC = { els: [], texts: [], attrs: [] };
 (function collectStatic() {
-  const skip = el => el.closest("script, style, svg, #featured, #projects, #interests, #langs, #tools, #timeline, #traject, #certs, #contactRows, [data-socials], #sheetBody");
+  const skip = el => el.closest("script, style, svg, #featured, #projects, #interests, #langs, #tools, #timeline, #traject, #certs, #contactRows, [data-socials], #sheetBody, #gipShop, #gipServices, #gipParts, #gipDocs");
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
   const done = new Set();
   for (let el = walker.currentNode; el; el = walker.nextNode()) {
@@ -346,6 +362,7 @@ $("#traject").innerHTML = TRAJECT.map((s, i) => `
     <span class="step-year">${T(s.jaar)}</span>
     ${s.taken.length ? `<div class="tags">${s.taken.map(t => `<span class="tag soft">${T(t)}</span>`).join("")}</div>` : ""}
     ${s.x ? `<p>${T(s.x)}</p>` : ""}
+    ${s.eval ? `<a class="btn glass small step-eval" href="${s.eval}" target="_blank" rel="noopener">${ICON.doc} ${tr("Bekijk leidingsevaluatie")}</a>` : ""}
   </li>`).join("");
 
 $("#certs").innerHTML =ATTESTEN.map((a, i) => `
@@ -356,6 +373,12 @@ $("#certs").innerHTML =ATTESTEN.map((a, i) => `
       <span><b>${T(a.naam)}</b><span>${T(a.door)} · ${T(a.datum)}</span></span>${ICON.chev}
     </div>
   </button>`).join("");
+$("#gipShop").innerHTML = GIP_SHOP.map(p => `
+  <div class="hg-prod card"><span class="hg-prod-img"><img src="${p.img}" alt="" loading="lazy"></span>
+    <b>${esc(p.n)}</b><span>${esc(p.p)}</span></div>`).join("");
+$("#gipServices").innerHTML = GIP_DIENSTEN.map((d, i) => `
+  <div class="hg-svc card reveal" style="--d:${i * 0.06}s"><span class="hg-svc-img"><img src="${d.img}" alt="" loading="lazy"></span>
+    <div><h3>${T(d.n)}</h3><p>${T(d.x)}</p></div></div>`).join("");
 $("#gipParts").innerHTML = GIP.onderdelen.map(t => `<span class="tag soft">${T(t)}</span>`).join("");
 $("#gipDocs").innerHTML = GIP_DOCS.map((a, i) => `
   <button class="cert card reveal" style="--d:${i * 0.06}s" data-spot data-doc="${a.id}">
@@ -488,22 +511,30 @@ $("#interests").addEventListener("click", e => {
 
 /* ---------- Router ---------- */
 const PAGES = ["home", "over", "projecten", "ervaring", "contact"];
+/* subpagina's: niet in de tabbalk, enkel bereikbaar via een klik; de ouder-tab blijft actief */
+const SUB = { gip: "projecten" };
+const tabOf = r => SUB[r] || r;
+const savedY = {};
+let backTo = null;
 const tabsEl = $(".tabs"), tabPill = $(".tabs-pill");
 let current = null;
 function moveTabPill() {
-  const a = $(`.tabs a[data-route="${current}"]`); if (!a) return;
+  const a = $(`.tabs a[data-route="${tabOf(current)}"]`); if (!a) return;
   tabPill.style.left = a.offsetLeft + "px"; tabPill.style.width = a.offsetWidth + "px";
 }
 function setTitle() {
-  document.title = current === "home" ? "Jari Van Landeghem" : `${$(`.tabs a[data-route="${current}"] span`).textContent} · Jari Van Landeghem`;
+  document.title = current === "home" ? "Jari Van Landeghem" : current === "gip" ? `HomeGym · ${tr("GIP")} · Jari Van Landeghem` : `${$(`.tabs a[data-route="${current}"] span`).textContent} · Jari Van Landeghem`;
 }
 function route() {
   const name = location.hash.replace(/^#\/?/, "") || "home";
-  const next = PAGES.includes(name) ? name : "home";
+  const next = PAGES.includes(name) || SUB[name] ? name : "home";
   if (sheetWrap.classList.contains("open")) closeSheet();
   if (next === current) return;
   const prev = current; current = next;
-  $$(".tabs a").forEach(a => { const on = a.dataset.route === next; a.classList.toggle("on", on); a.setAttribute("aria-selected", on); });
+  if (prev && SUB[next]) savedY[prev] = window.scrollY;
+  if (SUB[next]) backTo = prev; else if (!SUB[prev]) backTo = null;
+  const restoreY = prev && SUB[prev] && savedY[next] != null ? savedY[next] : 0;
+  $$(".tabs a").forEach(a => { const on = a.dataset.route === tabOf(next); a.classList.toggle("on", on); a.setAttribute("aria-selected", on); });
   moveTabPill();
   const show = () => {
     $$(".page").forEach(p => p.classList.remove("active", "leaving"));
@@ -511,6 +542,8 @@ function route() {
     pg.classList.add("active");
     window.scrollTo({ top: 0, behavior: "instant" });
     $$(".reveal, .split", pg).forEach(el => el.classList.remove("in"));
+    if (SUB[next]) $$("[data-flip]", pg).forEach(f => setFlip(f, false));
+    if (restoreY) requestAnimationFrame(() => window.scrollTo({ top: restoreY, behavior: "instant" }));
     requestAnimationFrame(() => { observe(pg); $$(".segmented", pg).forEach(segPill); });
     setTitle();
   };
@@ -526,7 +559,9 @@ window.addEventListener("resize", () => { moveTabPill(); $$(".segmented").forEac
 document.addEventListener("keydown", e => {
   if (e.target.closest("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
   if ($("#sheet").classList.contains("open")) { if (e.key === "Escape") closeSheet(); return; }
+  if (SUB[current] && (e.key === "Escape" || e.key === "ArrowLeft")) { goBack(); return; }
   const n = parseInt(e.key, 10);
+  if (SUB[current] && e.key === "ArrowRight") return;
   if (n >= 1 && n <= 5) location.hash = "#/" + (n === 1 ? "" : PAGES[n - 1]);
   if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
     const i = PAGES.indexOf(current) + (e.key === "ArrowRight" ? 1 : -1);
@@ -536,11 +571,12 @@ document.addEventListener("keydown", e => {
 
 /* vegen op telefoon */
 let sx = 0, sy = 0, st = 0;
-document.addEventListener("touchstart", e => { if (e.target.closest(".carousel, .sheet")) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }, { passive: true });
+document.addEventListener("touchstart", e => { if (e.target.closest(".carousel, .sheet, [data-flip]")) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }, { passive: true });
 document.addEventListener("touchend", e => {
   if (sx == null) return;
   const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
   if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - st < 600) {
+    if (SUB[current]) { if (dx > 0) goBack(); return; }
     const i = PAGES.indexOf(current) + (dx < 0 ? 1 : -1);
     if (i >= 0 && i < PAGES.length) location.hash = "#/" + (i ? PAGES[i] : "");
   }
@@ -611,12 +647,23 @@ function openCert(id) {
     <a class="btn primary" href="${a.pdf}" target="_blank" rel="noopener">${ICON.doc} ${tr("Open pdf")}</a>`;
   showSheet();
 }
-/* GIP-knop bij Sint-Joris: naar het GIP-blok op Projecten */
-function openGip() {
-  const go = () => $("#gip").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  if (current === "projecten") { go(); return; }
-  location.hash = "#/projecten";
-  setTimeout(() => $("#gip").scrollIntoView({ behavior: "auto", block: "start" }), reduce ? 60 : 420);
+/* GIP-knop bij Sint-Joris: opent de aparte GIP-pagina */
+function openGip() { location.hash = "#/gip"; }
+/* terug van een subpagina: naar waar je vandaan kwam (anders de ouder-tab) */
+function goBack() {
+  if (backTo) history.back();
+  else location.hash = "#/" + tabOf(current);
+}
+/* folder en visitekaartje omdraaien */
+function setFlip(f, on) {
+  f.classList.toggle("flipped", on); f.setAttribute("aria-pressed", on);
+  const fig = f.closest("figure"); if (fig) fig.classList.toggle("flipped", on);
+}
+function flip(f) {
+  setFlip(f, !f.classList.contains("flipped"));
+  if (reduce) return;
+  f.classList.toggle("anim", false); void f.offsetWidth; f.classList.toggle("anim", true);
+  clearTimeout(f._t); f._t = setTimeout(() => f.classList.toggle("anim", false), 950);
 }
 function openDoc(id) {
   const a = GIP_DOCS.find(x => x.id === id); if (!a) return;
@@ -645,6 +692,8 @@ document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]"); if (o) { openSheet(o.dataset.open); return; }
   const c = e.target.closest("[data-cert]"); if (c) { openCert(c.dataset.cert); return; }
   if (e.target.closest("[data-gip]")) { openGip(); return; }
+  const fl = e.target.closest("[data-flip]"); if (fl) { flip(fl); return; }
+  if (e.target.closest("[data-back]")) { e.preventDefault(); goBack(); return; }
   const d = e.target.closest("[data-doc]"); if (d) { openDoc(d.dataset.doc); return; }
   if (e.target.closest("[data-traject]")) { $("#trajectHead").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); return; }
   if (e.target.closest("[data-close]")) closeSheet();
