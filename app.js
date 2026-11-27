@@ -546,11 +546,25 @@ function route() {
     if (restoreY) requestAnimationFrame(() => window.scrollTo({ top: restoreY, behavior: "instant" }));
     requestAnimationFrame(() => { observe(pg); $$(".segmented", pg).forEach(segPill); });
     setTitle();
+    setHgMode(!!SUB[next]);
   };
-  if (prev && !reduce) {
+  /* naar of van de GIP-pagina: rode baan veegt over het scherm, de wissel gebeurt eronder */
+  if (prev && !reduce && (SUB[next] || SUB[prev])) {
+    const cur = $("#hgCurtain");
+    cur.classList.remove("run", "out"); void cur.offsetWidth;
+    cur.classList.add("run"); if (SUB[prev]) cur.classList.add("out");
+    clearTimeout(cur._t); cur._t = setTimeout(() => cur.classList.remove("run", "out"), 1000);
+    setTimeout(show, 420);
+  } else if (prev && !reduce) {
     $(`.page[data-page="${prev}"]`).classList.add("leaving");
     setTimeout(show, 240);
   } else show();
+}
+/* GIP-pagina = volledig scherm in HomeGym-stijl: site-balk en achtergrond weg, browserbalk donker */
+const themeMetas = $$('meta[name="theme-color"]').map(m => [m, m.content]);
+function setHgMode(on) {
+  document.body.classList.toggle("hg-mode", on);
+  themeMetas.forEach(([m, c]) => m.content = on ? "#121216" : c);
 }
 window.addEventListener("hashchange", route);
 window.addEventListener("resize", () => { moveTabPill(); $$(".segmented").forEach(segPill); });
@@ -658,6 +672,7 @@ function goBack() {
 function setFlip(f, on) {
   f.classList.toggle("flipped", on); f.setAttribute("aria-pressed", on);
   const fig = f.closest("figure"); if (fig) fig.classList.toggle("flipped", on);
+  const grid = f.closest(".hg-story-grid"); if (grid) grid.classList.toggle("flipped", on);
 }
 function flip(f) {
   setFlip(f, !f.classList.contains("flipped"));

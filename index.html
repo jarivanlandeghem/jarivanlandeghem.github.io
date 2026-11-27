@@ -8,7 +8,10 @@
 <meta name="theme-color" content="#F2F4F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#030814" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="styles.css?v=1795623406">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap">
+<link rel="stylesheet" href="styles.css?v=1795784679">
 </head>
 <body>
 
@@ -171,86 +174,142 @@
   </a>
 </section>
 
-<!-- ===================== GIP (aparte pagina, enkel via een klik) ===================== -->
+<!-- ===================== GIP (aparte pagina, enkel via een klik) =====================
+     Volledig scherm in de huisstijl van HomeGym: de site-navigatie, achtergrond en voettekst
+     verdwijnen zolang deze pagina open is (body.hg-mode). -->
 <section class="page gip-page" data-page="gip" aria-labelledby="gipTitle">
-  <a class="back-link" href="#/projecten" data-back><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Projecten</span></a>
 
-  <header class="hg-hero">
-    <div class="hg-hero-text">
-      <p class="eyebrow reveal">Geïntegreerde proef · 6 Handel · Sint-Jorisinstituut Bazel</p>
-      <h1 class="large split" id="gipTitle">HomeGym</h1>
-      <p class="lead reveal" style="--d:.25s">Voor mijn GIP richtte ik een eigen bedrijf op: een zaak die fitnesstoestellen verkoopt om thuis te trainen. Ik werkte alles uit, van marktanalyse en financieel plan tot huisstijl en een echte webshop.</p>
-      <div class="actions reveal" style="--d:.4s">
-        <a class="btn hg-btn" href="https://jarivanlandeghem.wixsite.com/mijnsite" target="_blank" rel="noopener">Bezoek de webshop
-          <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
-        <button class="btn glass" data-doc="eindbundel"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 13h6M9 16.5h6"/></svg> Lees de eindbundel</button>
-      </div>
-    </div>
-    <div class="hg-logo reveal" style="--d:.15s"><img src="assets/gip/homegym-logo.jpg" alt="Logo van HomeGym"></div>
+  <!-- eigen balk, zoals een aparte website -->
+  <header class="hg-bar">
+    <a class="hg-back" href="#/projecten" data-back aria-label="Terug naar projecten"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Projecten</span></a>
+    <span class="hg-brand" aria-hidden="true"><img src="assets/gip/homegym-logo.jpg" alt=""><b>HOMEGYM</b></span>
+    <a class="hg-shoplink" href="https://jarivanlandeghem.wixsite.com/mijnsite" target="_blank" rel="noopener"><span>Webshop</span><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
   </header>
 
-  <div class="stats hg-stats">
-    <div class="stat card reveal"><strong>2023</strong><span>Opgericht in Kruibeke</span></div>
-    <div class="stat card reveal" style="--d:.06s"><strong data-count="140">0</strong><span>Pagina's eindbundel</span></div>
-    <div class="stat card reveal" style="--d:.12s"><strong data-count="4">0</strong><span>Talen: NL, FR, EN, DE</span></div>
-    <div class="stat card reveal" style="--d:.18s"><strong data-count="12">0</strong><span>Producten in de webshop</span></div>
-  </div>
-
-  <div class="section-head reveal"><h2>In één oogopslag</h2></div>
-  <div class="hg-glance">
-    <div class="card hg-g reveal"><span class="hg-num">1</span><h3>Het idee</h3><p>Thuis trainen, zonder abonnement, verplaatsing of wachten op een toestel.</p></div>
-    <div class="card hg-g reveal" style="--d:.06s"><span class="hg-num">2</span><h3>Het aanbod</h3><p>Nieuwe en tweedehandse fitnesstoestellen, met testen in de winkel, levering en installatie.</p></div>
-    <div class="card hg-g reveal" style="--d:.12s"><span class="hg-num">3</span><h3>Mijn werk</h3><p>Bedrijfsplan, cijfers, huisstijl, webshop en communicatie in vier talen.</p></div>
-  </div>
-
-  <div class="section-head reveal"><h2>Huisstijl</h2><span class="hint">Tik om om te draaien</span></div>
-  <div class="hg-print">
-    <figure class="hg-item hg-folder reveal">
-      <button class="flip" data-flip style="--ar: 1600 / 1131" aria-pressed="false" aria-label="Folder van HomeGym: tik om de andere kant te zien">
-        <span class="flip-lift"><span class="flip-inner">
-          <img class="face front" src="assets/gip/folder-buiten.jpg" alt="Buitenkant van de HomeGym-folder" loading="lazy">
-          <img class="face back" src="assets/gip/folder-binnen.jpg" alt="Binnenkant van de HomeGym-folder" loading="lazy">
-        </span></span>
-      </button>
-      <figcaption><b>Folder</b><span>Drieluik in het Engels</span><span class="flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span class="fh-a">Binnenkant</span><span class="fh-b">Buitenkant</span></span></figcaption>
-    </figure>
-    <figure class="hg-item hg-card reveal" style="--d:.1s">
-      <button class="flip" data-flip style="--ar: 1050 / 600" aria-pressed="false" aria-label="Visitekaartje van HomeGym: tik om de achterkant te zien">
-        <span class="flip-lift"><span class="flip-inner">
-          <img class="face front" src="assets/gip/kaart-voor.jpg" alt="Visitekaartje: Jari Van Landeghem, directeur HomeGym" loading="lazy">
-          <img class="face back" src="assets/gip/kaart-achter.jpg" alt="Achterkant visitekaartje met logo en webshop" loading="lazy">
-        </span></span>
-      </button>
-      <figcaption><b>Visitekaartje</b><span>Directeur HomeGym</span><span class="flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span class="fh-a">Achterkant</span><span class="fh-b">Voorkant</span></span></figcaption>
-    </figure>
-  </div>
-
-  <div class="section-head reveal"><h2>De webshop</h2><span class="hint">Gebouwd in Wix</span></div>
-  <div class="hg-shop">
-    <a class="browser reveal" href="https://jarivanlandeghem.wixsite.com/mijnsite" target="_blank" rel="noopener" aria-label="Open de webshop van HomeGym">
-      <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">jarivanlandeghem.wixsite.com/mijnsite</span></span>
-      <span class="browser-view"><img src="assets/gip/shop/webshop-home.jpg" alt="Startpagina van de HomeGym-webshop" loading="lazy"></span>
-    </a>
-    <div class="hg-shop-text reveal" style="--d:.1s">
-      <h3>Een echte, werkende winkel</h3>
-      <p>De webshop toont het aanbod met prijzen, een winkelmandje, de diensten en het verhaal achter de zaak. Bij een eerste aankoop krijg je 5% korting.</p>
-      <a class="link" href="https://jarivanlandeghem.wixsite.com/mijnsite/shop" target="_blank" rel="noopener">Bekijk het aanbod <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+  <!-- hero: het visitekaartje is het middelpunt -->
+  <div class="hg-hero">
+    <div class="hg-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hg-wrap hg-hero-grid">
+      <div class="hg-hero-text">
+        <p class="hg-label reveal">Mijn GIP · 6 Handel · 2022 – 2023</p>
+        <h1 class="hg-title reveal" id="gipTitle" style="--d:.08s">HomeGym</h1>
+        <p class="hg-slogan reveal" style="--d:.16s">Be fit <em>in your own</em> gym.</p>
+        <p class="hg-lead reveal" style="--d:.24s">Voor mijn geïntegreerde proef richtte ik een eigen bedrijf op: een zaak die fitnesstoestellen verkoopt om thuis te trainen. Ik werkte alles uit, van marktanalyse en financieel plan tot huisstijl en een echte webshop.</p>
+        <div class="hg-actions reveal" style="--d:.32s">
+          <a class="hg-btn red" href="https://jarivanlandeghem.wixsite.com/mijnsite" target="_blank" rel="noopener">Bezoek de webshop
+            <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <button class="hg-btn ghost" data-doc="eindbundel"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 13h6M9 16.5h6"/></svg> Lees de eindbundel</button>
+        </div>
+      </div>
+      <figure class="hg-cardstage reveal" style="--d:.2s">
+        <div class="hg-float">
+          <button class="flip" data-flip style="--ar: 1050 / 600; --fr: 10px" aria-pressed="false" aria-label="Visitekaartje van HomeGym: tik om de achterkant te zien">
+            <span class="flip-lift"><span class="flip-inner">
+              <img class="face front" src="assets/gip/kaart-voor.jpg" alt="Visitekaartje: Jari Van Landeghem, directeur HomeGym">
+              <img class="face back" src="assets/gip/kaart-achter.jpg" alt="Achterkant visitekaartje met logo en webshop">
+            </span></span>
+          </button>
+        </div>
+        <figcaption class="hg-tap"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span class="fh-a">Tik op mijn visitekaartje</span><span class="fh-b">Tik om terug te draaien</span></figcaption>
+      </figure>
     </div>
+    <div class="hg-stats-band"><div class="hg-wrap">
+      <dl class="hg-stats">
+        <div class="reveal"><dt>2023</dt><dd>Opgericht in Kruibeke</dd></div>
+        <div class="reveal" style="--d:.06s"><dt data-count="140">0</dt><dd>Pagina's eindbundel</dd></div>
+        <div class="reveal" style="--d:.12s"><dt data-count="4">0</dt><dd>Talen: NL, FR, EN, DE</dd></div>
+        <div class="reveal" style="--d:.18s"><dt data-count="12">0</dt><dd>Producten in de webshop</dd></div>
+      </dl>
+    </div></div>
   </div>
-  <div class="carousel hg-shelf" id="gipShop" aria-label="Producten uit de webshop"></div>
 
-  <div class="section-head reveal"><h2>Diensten</h2></div>
-  <div class="hg-services" id="gipServices"></div>
+  <!-- het verhaal: de folder is het middelpunt, de tekst volgt de kant die je ziet -->
+  <section class="hg-sec hg-story" aria-labelledby="hgStory">
+    <div class="hg-wrap">
+      <p class="hg-label reveal">De folder</p>
+      <h2 class="hg-h2 reveal" id="hgStory">Het verhaal van <em>HomeGym</em></h2>
+      <div class="hg-story-grid">
+        <figure class="hg-folder reveal">
+          <div class="hg-folder-band" aria-hidden="true"></div>
+          <button class="flip" data-flip style="--ar: 1600 / 1131; --fr: 4px" aria-pressed="false" aria-label="Folder van HomeGym: tik om de andere kant te zien">
+            <span class="flip-lift"><span class="flip-inner">
+              <img class="face front" src="assets/gip/folder-buiten.jpg" alt="Buitenkant van de HomeGym-folder" loading="lazy">
+              <img class="face back" src="assets/gip/folder-binnen.jpg" alt="Binnenkant van de HomeGym-folder" loading="lazy">
+            </span></span>
+          </button>
+          <figcaption class="hg-tap"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span class="fh-a">Tik voor de binnenkant</span><span class="fh-b">Tik voor de buitenkant</span></figcaption>
+        </figure>
+        <div class="hg-story-text reveal" style="--d:.1s" aria-live="polite">
+          <ol class="hg-points side-out">
+            <li><span>01</span><div><h3>Ons verhaal</h3><p>Als kind hielp ik al mee in het bedrijf van mijn grootouders. Zo groeide de droom van een eigen zaak.</p></div></li>
+            <li><span>02</span><div><h3>Wat we doen</h3><p>Mensen helpen om thuis hun eigen gym te bouwen, snel en eenvoudig, met advies wanneer nodig.</p></div></li>
+            <li><span>03</span><div><h3>Kwaliteit voorop</h3><p>Toestellen van topkwaliteit, van kleine accessoires tot grote machines.</p></div></li>
+          </ol>
+          <ol class="hg-points side-in">
+            <li><span>01</span><div><h3>Testen</h3><p>Kom een toestel uitproberen in de winkel voor je koopt.</p></div></li>
+            <li><span>02</span><div><h3>Installatie</h3><p>Hulp bij het opstellen van je nieuwe toestel.</p></div></li>
+            <li><span>03</span><div><h3>Afhalen of levering</h3><p>Haal je toestel op in de winkel of laat het aan huis leveren.</p></div></li>
+            <li><span>04</span><div><h3>Overname</h3><p>We kopen je oude toestel over, zo krijgt het een tweede leven.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <div class="section-head reveal"><h2>Wat ik uitwerkte</h2></div>
-  <div class="tags hg-parts reveal" id="gipParts"></div>
+  <!-- in één oogopslag -->
+  <section class="hg-sec" aria-labelledby="hgGlance">
+    <div class="hg-wrap">
+      <p class="hg-label reveal">Mijn GIP</p>
+      <h2 class="hg-h2 reveal" id="hgGlance">In één oogopslag</h2>
+      <div class="hg-glance">
+        <div class="hg-g reveal"><span class="hg-num">1</span><h3>Het idee</h3><p>Thuis trainen, zonder abonnement, verplaatsing of wachten op een toestel.</p></div>
+        <div class="hg-g reveal" style="--d:.06s"><span class="hg-num">2</span><h3>Het aanbod</h3><p>Nieuwe en tweedehandse fitnesstoestellen, met testen in de winkel, levering en installatie.</p></div>
+        <div class="hg-g reveal" style="--d:.12s"><span class="hg-num">3</span><h3>Mijn werk</h3><p>Bedrijfsplan, cijfers, huisstijl, webshop en communicatie in vier talen.</p></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="section-head reveal"><h2>GIP-documenten</h2><span class="hint">Tik om te bekijken</span></div>
-  <div class="certs docs" id="gipDocs"></div>
+  <!-- webshop -->
+  <section class="hg-sec hg-shopsec" aria-labelledby="hgShop">
+    <div class="hg-stripes small" aria-hidden="true"><i></i><i></i></div>
+    <div class="hg-wrap">
+      <p class="hg-label reveal">Gebouwd in Wix</p>
+      <h2 class="hg-h2 reveal" id="hgShop">De webshop</h2>
+      <div class="hg-shop">
+        <a class="browser reveal" href="https://jarivanlandeghem.wixsite.com/mijnsite" target="_blank" rel="noopener" aria-label="Open de webshop van HomeGym">
+          <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">jarivanlandeghem.wixsite.com/mijnsite</span></span>
+          <span class="browser-view"><img src="assets/gip/shop/webshop-home.jpg" alt="Startpagina van de HomeGym-webshop" loading="lazy"></span>
+        </a>
+        <div class="hg-shop-text reveal" style="--d:.1s">
+          <h3>Een echte, werkende winkel</h3>
+          <p>De webshop toont het aanbod met prijzen, een winkelmandje, de diensten en het verhaal achter de zaak. Bij een eerste aankoop krijg je 5% korting.</p>
+          <a class="hg-btn red" href="https://jarivanlandeghem.wixsite.com/mijnsite/shop" target="_blank" rel="noopener">Bekijk het aanbod <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="carousel hg-shelf" id="gipShop" aria-label="Producten uit de webshop"></div>
+      <h3 class="hg-h3 reveal">Diensten</h3>
+      <div class="hg-services" id="gipServices"></div>
+    </div>
+  </section>
 
-  <div class="hg-end reveal">
-    <a class="btn glass" href="#/projecten" data-back><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> Terug naar projecten</a>
-  </div>
+  <!-- onderdelen en documenten -->
+  <section class="hg-sec" aria-labelledby="hgDocs">
+    <div class="hg-wrap">
+      <p class="hg-label reveal">Wat ik uitwerkte</p>
+      <div class="tags hg-parts reveal" id="gipParts"></div>
+      <h2 class="hg-h2 reveal" id="hgDocs">GIP-documenten</h2>
+      <div class="certs docs" id="gipDocs"></div>
+    </div>
+  </section>
+
+  <footer class="hg-foot">
+    <div class="hg-stripes small" aria-hidden="true"><i></i><i></i></div>
+    <div class="hg-wrap">
+      <img src="assets/gip/homegym-logo.jpg" alt="" class="hg-foot-logo">
+      <p class="hg-slogan small">Be fit <em>in your own</em> gym.</p>
+      <a class="hg-btn ghost" href="#/projecten" data-back><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> Terug naar projecten</a>
+    </div>
+  </footer>
 </section>
 
 <!-- ===================== ERVARING ===================== -->
@@ -331,8 +390,9 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+<div class="hg-curtain" id="hgCurtain" aria-hidden="true"><i></i><i></i></div>
 
-<script src="i18n.js?v=1795623406"></script>
-<script src="app.js?v=1795623406"></script>
+<script src="i18n.js?v=1795784679"></script>
+<script src="app.js?v=1795784679"></script>
 </body>
 </html>

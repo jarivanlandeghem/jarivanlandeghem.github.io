@@ -465,6 +465,29 @@ const I18N = {
   "We kopen je oude toestel over, zo krijgt het een tweede leven.": ["Nous rachetons votre ancien appareil pour lui offrir une seconde vie.", "We buy your old machine so it gets a second life.", "Wir kaufen dein altes Gerät an, damit es ein zweites Leben bekommt."],
   "Wat ik uitwerkte": ["Ce que j'ai réalisé", "What I worked out", "Was ich ausgearbeitet habe"],
   "Terug naar projecten": ["Retour aux projets", "Back to projects", "Zurück zu den Projekten"],
+  /* GIP-pagina, volledig scherm (27 nov 2026) */
+  "Mijn GIP · 6 Handel · 2022 – 2023": ["Mon épreuve intégrée · 6e Commerce · 2022 – 2023", "My final project · Year 6 Business · 2022 – 2023", "Meine Abschlussarbeit · 6. Jahr Handel · 2022 – 2023"],
+  "Voor mijn geïntegreerde proef richtte ik een eigen bedrijf op: een zaak die fitnesstoestellen verkoopt om thuis te trainen. Ik werkte alles uit, van marktanalyse en financieel plan tot huisstijl en een echte webshop.": [
+    "Pour mon épreuve intégrée, j'ai créé ma propre entreprise : un magasin qui vend des appareils de fitness pour s'entraîner à la maison. J'ai tout élaboré, de l'analyse de marché et du plan financier à l'identité visuelle et une vraie boutique en ligne.",
+    "For my final project I set up my own company: a store selling fitness equipment for training at home. I worked out everything, from market analysis and financial plan to branding and a real webshop.",
+    "Für meine Abschlussarbeit gründete ich ein eigenes Unternehmen: ein Geschäft, das Fitnessgeräte für das Training zu Hause verkauft. Ich habe alles ausgearbeitet, von Marktanalyse und Finanzplan bis zu Corporate Design und einem echten Webshop."],
+  "Tik op mijn visitekaartje": ["Touchez ma carte de visite", "Tap my business card", "Tippe auf meine Visitenkarte"],
+  "Tik om terug te draaien": ["Touchez pour la retourner", "Tap to flip back", "Zum Zurückdrehen tippen"],
+  "De folder": ["Le dépliant", "The leaflet", "Das Faltblatt"],
+  "Het verhaal van HomeGym": ["L'histoire de <em>HomeGym</em>", "The story of <em>HomeGym</em>", "Die Geschichte von <em>HomeGym</em>"],
+  "Tik voor de binnenkant": ["Touchez pour voir l'intérieur", "Tap for the inside", "Tippen für die Innenseite"],
+  "Tik voor de buitenkant": ["Touchez pour voir l'extérieur", "Tap for the outside", "Tippen für die Außenseite"],
+  "Ons verhaal": ["Notre histoire", "Our story", "Unsere Geschichte"],
+  "Als kind hielp ik al mee in het bedrijf van mijn grootouders. Zo groeide de droom van een eigen zaak.": ["Enfant, j'aidais déjà dans l'entreprise de mes grands-parents. C'est ainsi qu'est né le rêve de ma propre entreprise.", "As a child I already helped out in my grandparents' business. That's where the dream of my own company grew.", "Schon als Kind half ich im Betrieb meiner Großeltern mit. So wuchs der Traum vom eigenen Geschäft."],
+  "Wat we doen": ["Ce que nous faisons", "What we do", "Was wir tun"],
+  "Mensen helpen om thuis hun eigen gym te bouwen, snel en eenvoudig, met advies wanneer nodig.": ["Aider les gens à créer leur propre salle de sport à la maison, rapidement et simplement, avec des conseils si nécessaire.", "Helping people build their own gym at home, quickly and easily, with advice whenever needed.", "Menschen helfen, zu Hause ihr eigenes Gym einzurichten, schnell und einfach, mit Beratung bei Bedarf."],
+  "Kwaliteit voorop": ["La qualité d'abord", "Quality first", "Qualität zuerst"],
+  "Toestellen van topkwaliteit, van kleine accessoires tot grote machines.": ["Des appareils de qualité supérieure, des petits accessoires aux grandes machines.", "Top-quality equipment, from small accessories to large machines.", "Geräte in Top-Qualität, vom kleinen Zubehör bis zur großen Maschine."],
+  "Installatie": ["Installation", "Installation", "Aufbau"],
+  "Hulp bij het opstellen van je nieuwe toestel.": ["De l'aide pour installer votre nouvel appareil.", "Help with setting up your new machine.", "Hilfe beim Aufstellen deines neuen Geräts."],
+  "Afhalen of levering": ["Retrait ou livraison", "Collection or delivery", "Abholung oder Lieferung"],
+  "Haal je toestel op in de winkel of laat het aan huis leveren.": ["Retirez votre appareil en magasin ou faites-le livrer à domicile.", "Pick up your machine in the store or have it delivered to your home.", "Hol dein Gerät im Laden ab oder lass es nach Hause liefern."],
+  "Overname": ["Reprise", "Trade-in", "Ankauf"],
 };
 
 /* rangtelwoord-suffix bij "3e jaar bachelor" */
