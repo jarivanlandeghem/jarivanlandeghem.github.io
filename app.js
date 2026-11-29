@@ -240,7 +240,7 @@ const norm = t => t.replace(/\s+/g, " ").trim();
 const INLINE = new Set(["B", "EM", "I", "KBD", "BR", "STRONG"]);
 const STATIC = { els: [], texts: [], attrs: [] };
 (function collectStatic() {
-  const skip = el => el.closest("script, style, svg, #featured, #projects, #interests, #langs, #tools, #timeline, #traject, #certs, #contactRows, [data-socials], #sheetBody, #gipShop, #gipServices, #gipParts, #gipDocs");
+  const skip = el => el.closest("script, style, svg, #featured, #projects, #interests, #langs, #tools, #timeline, #traject, #certs, #contactRows, #cvDl, [data-socials], #sheetBody, #gipShop, #gipServices, #gipParts, #gipDocs");
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
   const done = new Set();
   for (let el = walker.currentNode; el; el = walker.nextNode()) {
@@ -320,6 +320,18 @@ function renderTimeline(key) {
   tl.classList.remove("swap"); void tl.offsetWidth; tl.classList.add("swap");
 }
 
+/* ---------- Cv per taal (export van Canva-ontwerp "1.0 Curiculum Vitae", 1 pagina per taal) ---------- */
+const CVS = [
+  { code: "nl", naam: "Nederlands", kleur: "#2e4d83", pdf: "assets/cv/CV-Jari-Van-Landeghem-Nederlands.pdf", bestand: "CV Jari Van Landeghem - Nederlands.pdf" },
+  { code: "fr", naam: "Français", kleur: "#8c3445", pdf: "assets/cv/CV-Jari-Van-Landeghem-Francais.pdf", bestand: "CV Jari Van Landeghem - Français.pdf" },
+  { code: "en", naam: "English", kleur: "#2f6b55", pdf: "assets/cv/CV-Jari-Van-Landeghem-English.pdf", bestand: "CV Jari Van Landeghem - English.pdf" },
+  { code: "de", naam: "Deutsch", kleur: "#5b4277", pdf: "assets/cv/CV-Jari-Van-Landeghem-Deutsch.pdf", bestand: "CV Jari Van Landeghem - Deutsch.pdf" },
+];
+function renderCvButtons() {
+  const el = $("#cvDl"); if (!el) return;
+  el.innerHTML = CVS.map(c => `<a class="btn ${c.code === LANG ? "primary" : "glass"} cv-btn" href="${c.pdf}" download="${esc(c.bestand)}" style="--cv:${c.kleur}" aria-label="${tr("Download cv")} ${esc(c.naam)} (pdf)"><i class="cv-dot" aria-hidden="true"></i>${esc(c.naam)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a>`).join("");
+}
+
 let tlKey = "werk";
 function renderContact() {
 const rows = [];
@@ -329,7 +341,7 @@ if (PROFIEL.linkedin) rows.push(`<a class="row" href="${esc(PROFIEL.linkedin)}" 
 if (PROFIEL.instagram) rows.push(`<a class="row" href="${esc(PROFIEL.instagram)}" target="_blank" rel="noopener"><span class="ri" style="--c:#E1306C">${ICON.ig}</span><span>Instagram<br><span class="row-val">@jarivanlandeghem</span></span>${ICON.chev}</a>`);
 if (PROFIEL.facebook) rows.push(`<a class="row" href="${esc(PROFIEL.facebook)}" target="_blank" rel="noopener"><span class="ri" style="--c:#1877F2">${ICON.fb}</span><span>Facebook</span>${ICON.chev}</a>`);
 
-rows.push(`<a class="row" href="assets/CV-Jari-Van-Landeghem.pdf" target="_blank" rel="noopener"><span class="ri" style="--c:#0B2A55">${ICON.doc}</span><span>${tr("Curriculum vitae")}<br><span class="row-val">pdf</span></span>${ICON.chev}</a>`);
+rows.push(`<div class="row cv-row"><span class="ri" style="--c:#0B2A55">${ICON.doc}</span><span>${tr("Curriculum vitae")}<br><span class="row-val">${tr("Kies een taal (pdf)")}</span></span><span class="cv-chips">${CVS.map(c => `<a class="cv-chip${c.code === LANG ? " on" : ""}" href="${c.pdf}" download="${esc(c.bestand)}" style="--cv:${c.kleur}" title="${esc(c.naam)}" aria-label="${tr("Download cv")} ${esc(c.naam)}">${c.code.toUpperCase()}</a>`).join("")}</span></div>`);
 rows.push(`<div class="row"><span class="ri" style="--c:#FF9F0A">${ICON.pin}</span><span>${tr("Woonplaats")}</span><em>${T(PROFIEL.woonplaats)}</em></div>`);
 $("#contactRows").innerHTML = rows.join("");
 }
@@ -389,7 +401,7 @@ $("#gipDocs").innerHTML = GIP_DOCS.map((a, i) => `
     </div>
   </button>`).join("");
   renderTimeline(tlKey);
-  renderContact();
+  renderContact(); renderCvButtons();
 }
 
 renderAll();

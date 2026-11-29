@@ -155,6 +155,9 @@ const I18N = {
   /* ---------- ervaring ---------- */
   "Werk, studie en engagement.": ["Travail, études et engagement.", "Work, studies and involvement.", "Arbeit, Studium und Engagement."],
   "Download cv (pdf)": ["Télécharger le CV (pdf)", "Download CV (pdf)", "Lebenslauf herunterladen (pdf)"],
+  "Download mijn cv (pdf)": ["Télécharger mon CV (pdf)", "Download my CV (pdf)", "Meinen Lebenslauf herunterladen (pdf)"],
+  "Download cv": ["Télécharger le CV", "Download CV", "Lebenslauf herunterladen"],
+  "Kies een taal (pdf)": ["Choisissez une langue (pdf)", "Choose a language (pdf)", "Sprache wählen (pdf)"],
   "Werk": ["Travail", "Work", "Arbeit"],
   "Opleiding": ["Formation", "Education", "Ausbildung"],
   "Engagement": ["Engagement", "Involvement", "Engagement"],

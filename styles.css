@@ -197,6 +197,20 @@ main { max-width: 1120px; margin: 0 auto; padding: 120px 24px 40px; min-height: 
 .btn.primary { background: var(--oxford); color: #fff; box-shadow: 0 8px 24px rgba(11, 31, 58, .28); }
 [data-theme-now="dark"] .btn.primary { background: var(--cornflower); color: #04102A; box-shadow: 0 8px 24px rgba(100, 149, 237, .35); }
 .btn.primary:hover { box-shadow: 0 12px 34px rgba(11, 31, 58, .35); }
+/* cv per taal */
+.cv-dl { display: grid; gap: 10px; }
+.cv-label { font-size: 15px; font-weight: 600; color: var(--text-2); }
+.cv-btn { gap: 10px; }
+.cv-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cv); flex: none; box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
+.cv-btn svg { transform: none; }
+.cv-btn:hover svg { transform: translateY(2px); }
+.cv-row { flex-wrap: wrap; }
+.cv-chips { display: flex; gap: 6px; margin-left: auto; }
+.cv-chip { min-width: 44px; height: 36px; padding: 0 10px; border-radius: 999px; display: grid; place-items: center; font-size: 14px; font-weight: 700; color: var(--cv); border: 1.5px solid var(--cv); transition: transform .25s var(--spring), background .2s, color .2s; }
+[data-theme-now="dark"] .cv-chip { color: #fff; border-color: color-mix(in srgb, var(--cv) 60%, #fff); }
+.cv-chip.on, .cv-chip:hover { background: var(--cv); color: #fff; }
+.cv-chip:active { transform: scale(.94); }
+@media (max-width: 480px) { .cv-chips { width: 100%; padding-left: 42px; } .cv-chip { flex: 1; } }
 .btn.glass { background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow); }
 
 /* kaarten */
