@@ -614,7 +614,6 @@ const io = new IntersectionObserver(entries => {
     if (!en.isIntersecting) return;
     const el = en.target; el.classList.add("in"); io.unobserve(el);
     $$("[data-count]", el.matches("[data-count]") ? el.parentElement : el).forEach(countUp);
-    if (el.matches(".stat")) countUp($("[data-count]", el));
     $$(".bar i", el).forEach(b => b.style.width = b.dataset.w + "%");
   });
 }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
