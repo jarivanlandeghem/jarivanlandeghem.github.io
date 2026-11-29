@@ -322,10 +322,10 @@ function renderTimeline(key) {
 
 /* ---------- Cv per taal (export van Canva-ontwerp "1.0 Curiculum Vitae", 1 pagina per taal) ---------- */
 const CVS = [
-  { code: "nl", naam: "Nederlands", kleur: "#2e4d83", pdf: "assets/cv/CV-Jari-Van-Landeghem-Nederlands.pdf", bestand: "CV Jari Van Landeghem - Nederlands.pdf" },
-  { code: "fr", naam: "Français", kleur: "#8c3445", pdf: "assets/cv/CV-Jari-Van-Landeghem-Francais.pdf", bestand: "CV Jari Van Landeghem - Français.pdf" },
-  { code: "en", naam: "English", kleur: "#2f6b55", pdf: "assets/cv/CV-Jari-Van-Landeghem-English.pdf", bestand: "CV Jari Van Landeghem - English.pdf" },
-  { code: "de", naam: "Deutsch", kleur: "#5b4277", pdf: "assets/cv/CV-Jari-Van-Landeghem-Deutsch.pdf", bestand: "CV Jari Van Landeghem - Deutsch.pdf" },
+  { code: "nl", naam: "Nederlands", kleur: "#2e4d83", pdf: "assets/cv/CV-Jari-Van-Landeghem-NL.pdf", bestand: "CV Jari Van Landeghem - NL.pdf" },
+  { code: "fr", naam: "Français", kleur: "#8c3445", pdf: "assets/cv/CV-Jari-Van-Landeghem-FR.pdf", bestand: "CV Jari Van Landeghem - FR.pdf" },
+  { code: "en", naam: "English", kleur: "#2f6b55", pdf: "assets/cv/CV-Jari-Van-Landeghem-EN.pdf", bestand: "CV Jari Van Landeghem - EN.pdf" },
+  { code: "de", naam: "Deutsch", kleur: "#5b4277", pdf: "assets/cv/CV-Jari-Van-Landeghem-DE.pdf", bestand: "CV Jari Van Landeghem - DE.pdf" },
 ];
 function renderCvButtons() {
   const el = $("#cvDl"); if (!el) return;
